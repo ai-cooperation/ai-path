@@ -1,0 +1,267 @@
+---
+layout: null
+title: "南山中學老師 AI 共學課前問卷"
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>南山中學老師 AI 共學課前問卷</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white:#FFF; --offwhite:#F8F9FA; --g100:#E8EAED;
+  --g200:#DADCE0; --g600:#5F6368; --g800:#3C4043; --g900:#202124;
+  --green:#0F9D8A; --green-dk:#0B7A6B; --green-lt:#E6F4F1;
+  --red:#D93025; --navy:#0B3C5D;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:22px;}
+body{font-family:'Noto Sans TC',sans-serif;color:var(--g900);line-height:1.7;background:var(--white);font-weight:400;}
+:is(h1,h2,p,.field-label,.choice-opt span){text-wrap:pretty;overflow-wrap:break-word;}
+
+.container{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem;}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(135deg,#0B3C5D 0%,#0B7A6B 100%);color:#fff;padding:4rem 2rem;text-align:center;}
+.hero h1{font-size:2.2rem;font-weight:900;line-height:1.35;margin-bottom:.8rem;}
+.hero .tagline{font-size:1.1rem;opacity:.95;margin-bottom:1.2rem;line-height:1.8;}
+.hero .badges{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;}
+.hero .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:.4rem 1.2rem;font-size:.85rem;font-weight:500;}
+
+/* ── 頁首說明 ── */
+.thanks-block{background:var(--green-lt);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:1.4rem 1.6rem;margin:0 0 1rem;}
+.thanks-block p{font-size:1rem;color:var(--g800);line-height:1.8;}
+.thanks-block p + p{margin-top:.8rem;}
+
+/* ── Section ── */
+section{padding:2.2rem 0;border-bottom:1px solid var(--g100);}
+section:last-of-type{border:none;padding-bottom:0;}
+.section-label{font-size:.85rem;font-weight:700;letter-spacing:.1em;color:var(--green-dk);margin-bottom:.4rem;}
+h2{font-size:1.45rem;font-weight:900;margin-bottom:.4rem;line-height:1.35;}
+.section-hint{font-size:.9rem;color:var(--g600);margin-bottom:1.6rem;line-height:1.7;}
+
+/* ── Form ── */
+.form-row{margin-bottom:2.2rem;}
+.form-row:last-child{margin-bottom:0;}
+.field-label{display:block;font-size:1rem;font-weight:700;color:var(--g900);margin-bottom:.8rem;}
+.field-label .required{color:var(--red);}
+.form-row textarea{
+  width:100%;font-family:inherit;font-size:1rem;padding:.8rem .9rem;
+  border:1.5px solid var(--g200);border-radius:10px;background:#fff;color:var(--g900);
+  outline:none;transition:border-color .2s;resize:vertical;min-height:150px;line-height:1.7;
+}
+.form-row textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,157,138,.2);}
+
+/* ── 選項 ── */
+.choice-grid{display:grid;grid-template-columns:1fr;gap:.6rem;}
+.choice-opt{display:flex;align-items:flex-start;gap:.7rem;background:var(--offwhite);padding:.8rem 1.1rem;border-radius:10px;border:1.5px solid var(--g200);cursor:pointer;font-weight:500;font-size:.95rem;min-height:48px;transition:all .15s;}
+.choice-opt input{accent-color:var(--green);width:20px;height:20px;flex-shrink:0;margin-top:.35em;}
+.choice-opt b{flex-shrink:0;color:var(--green-dk);}
+.choice-opt:hover{border-color:var(--green);}
+.choice-opt:has(input:checked){border-color:var(--green);background:var(--green-lt);}
+.choice-opt:has(input:focus-visible){box-shadow:0 0 0 3px rgba(15,157,138,.3);}
+
+/* ── Submit ── */
+.submit-section{background:var(--navy);color:#fff;padding:2.2rem 1.8rem;border-radius:16px;margin-top:2.5rem;text-align:center;}
+.submit-section p{font-size:.9rem;opacity:.9;margin-bottom:1.2rem;}
+.submit-btn{
+  display:inline-block;width:100%;max-width:340px;background:#fff;color:var(--navy);
+  font-family:inherit;font-size:1.05rem;font-weight:700;padding:.95rem 2rem;
+  border:none;border-radius:100px;cursor:pointer;min-height:52px;
+  transition:transform .15s,box-shadow .15s;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.25);}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none;}
+.form-msg{display:none;}
+.form-msg.error{display:block;margin-top:1.2rem;font-size:.95rem;padding:1rem 1.2rem;border-radius:10px;line-height:1.7;background:#fff;color:var(--red);}
+
+/* ── Done Screen ── */
+.done-screen{display:none;text-align:center;padding:3rem 1.5rem;}
+.done-screen.show{display:block;}
+.done-icon{width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;margin-bottom:1.2rem;}
+.done-screen h2{font-size:1.6rem;margin-bottom:.8rem;}
+.done-screen p{font-size:1rem;color:var(--g600);line-height:1.8;}
+
+.footer{text-align:center;padding:2.5rem 1rem;font-size:.85rem;color:var(--g600);}
+
+/* ── Mobile ── */
+@media(max-width:600px){
+  html{font-size:20px;}
+  .hero{padding:2.5rem 1.2rem;}
+  .hero h1{font-size:1.7rem;}
+  .hero .tagline{font-size:1rem;}
+  .container{padding:1.5rem 1rem;}
+  section{padding:1.8rem 0;}
+  h2{font-size:1.3rem;}
+  .choice-opt{padding:.75rem .9rem;}
+  .submit-section{padding:1.8rem 1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>南山中學老師<br>AI 共學課前問卷</h1>
+  <p class="tagline">12/31 與 1/14 兩次共學</p>
+  <div class="badges">
+    <span class="badge">8 題，約 6 分鐘</span>
+    <span class="badge">不記名</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <form id="surveyForm">
+    <input type="hidden" name="type" value="nanshan_survey">
+
+    <div class="thanks-block">
+      <p>各位老師好，我是 Alan（陳重光）。12/31 和 1/14 的 AI 共學各只有一個半小時，想先了解大家的狀況，當天就從大家的回答開始。</p>
+      <p>前 5 題是選擇題，後 3 題請用幾句話回答。請在 12/31 共學前填寫，也請不要寫學生姓名或可辨識的資料。</p>
+    </div>
+
+    <section>
+      <div class="section-label">選擇題</div>
+      <h2>選出最接近您想法的一項</h2>
+      <div class="section-hint">共 5 題，每題單選，皆為必填</div>
+
+      <div class="form-row" role="radiogroup" aria-labelledby="q1-label">
+        <div class="field-label" id="q1-label">1. 您目前用 AI 的情形最接近哪一個？ <span class="required">*</span></div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="q1" value="A" required><b>A</b><span>還沒用過</span></label>
+          <label class="choice-opt"><input type="radio" name="q1" value="B"><b>B</b><span>會問問題、請它寫東西</span></label>
+          <label class="choice-opt"><input type="radio" name="q1" value="C"><b>C</b><span>會把自己的講義或資料給它，一起整理、出題</span></label>
+          <label class="choice-opt"><input type="radio" name="q1" value="D"><b>D</b><span>做過給學生用的東西，或建過固定的資料庫、自動化流程</span></label>
+        </div>
+      </div>
+
+      <div class="form-row" role="radiogroup" aria-labelledby="q2-label">
+        <div class="field-label" id="q2-label">2. AI 有時會講得很順，內容卻是錯的。主要原因是？ <span class="required">*</span></div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="q2" value="A" required><b>A</b><span>網路上的資料被人竄改</span></label>
+          <label class="choice-opt"><input type="radio" name="q2" value="B"><b>B</b><span>它是依機率接出最可能的文字，不是去查正確答案</span></label>
+          <label class="choice-opt"><input type="radio" name="q2" value="C"><b>C</b><span>免費版故意降低品質</span></label>
+          <label class="choice-opt"><input type="radio" name="q2" value="D"><b>D</b><span>問題問得太長</span></label>
+        </div>
+      </div>
+
+      <div class="form-row" role="radiogroup" aria-labelledby="q3-label">
+        <div class="field-label" id="q3-label">3. 您請 AI 整理一個單元重點，其中一個年代您不確定對不對。最好的做法是？ <span class="required">*</span></div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="q3" value="A" required><b>A</b><span>直接用，AI 大多是對的</span></label>
+          <label class="choice-opt"><input type="radio" name="q3" value="B"><b>B</b><span>再問 AI 一次「你確定嗎」</span></label>
+          <label class="choice-opt"><input type="radio" name="q3" value="C"><b>C</b><span>用課本或可靠的來源核對</span></label>
+          <label class="choice-opt"><input type="radio" name="q3" value="D"><b>D</b><span>換另一個 AI，答案一樣就用</span></label>
+        </div>
+      </div>
+
+      <div class="form-row" role="radiogroup" aria-labelledby="q4-label">
+        <div class="field-label" id="q4-label">4. 學生交來的報告明顯是 AI 寫的。哪個回應比較有助於學習？ <span class="required">*</span></div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="q4" value="A" required><b>A</b><span>直接給零分</span></label>
+          <label class="choice-opt"><input type="radio" name="q4" value="B"><b>B</b><span>不處理，反正大家都在用</span></label>
+          <label class="choice-opt"><input type="radio" name="q4" value="C"><b>C</b><span>了解學生怎麼用，調整作業，讓學生交出思考過程</span></label>
+          <label class="choice-opt"><input type="radio" name="q4" value="D"><b>D</b><span>一律用 AI 偵測工具判定</span></label>
+        </div>
+      </div>
+
+      <div class="form-row" role="radiogroup" aria-labelledby="q5-label">
+        <div class="field-label" id="q5-label">5. 「第二大腦」最接近下面哪個描述？ <span class="required">*</span></div>
+        <div class="choice-grid">
+          <label class="choice-opt"><input type="radio" name="q5" value="A" required><b>A</b><span>一個更聰明的 AI 模型</span></label>
+          <label class="choice-opt"><input type="radio" name="q5" value="B"><b>B</b><span>把自己的教材、筆記、經驗整理成 AI 能讀取和引用的知識庫</span></label>
+          <label class="choice-opt"><input type="radio" name="q5" value="C"><b>C</b><span>雲端硬碟的備份</span></label>
+          <label class="choice-opt"><input type="radio" name="q5" value="D"><b>D</b><span>讓 AI 替自己做決定</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">簡答題</div>
+      <h2>用幾句話寫下您的想法</h2>
+      <div class="section-hint">共 3 題，皆為必填，請不要寫學生姓名或可辨識的資料</div>
+
+      <div class="form-row">
+        <label class="field-label" for="q6">6. 情境題：期末前六週，您發現班上有幾位學生某個單元一直跟不上，您每週只能多花一小時。如果有 AI 當助手，您會設定什麼目標？怎麼找出每位學生卡在哪？哪些事交給 AI，哪些您自己做？ <span class="required">*</span></label>
+        <textarea id="q6" name="q6" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="q7">7. 如果您有一個「第二大腦」，記得您所有的教材、出過的題目和學生的學習紀錄，您最想讓它幫您做哪一件事？ <span class="required">*</span></label>
+        <textarea id="q7" name="q7" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="q8">8. 兩次共學結束後，您希望自己能做到什麼？ <span class="required">*</span></label>
+        <textarea id="q8" name="q8" required></textarea>
+      </div>
+    </section>
+
+    <div class="submit-section">
+      <p>送出後會看到確認畫面<br>每位老師填一次即可</p>
+      <button type="submit" class="submit-btn" id="submitBtn">送出問卷</button>
+      <div class="form-msg" id="formMsg" role="alert"></div>
+    </div>
+  </form>
+
+  <div class="done-screen" id="doneScreen" role="status">
+    <div class="done-icon" aria-hidden="true">&#10003;</div>
+    <h2>收到了，謝謝老師</h2>
+    <p>共學當天見</p>
+  </div>
+
+  <div class="footer">陳重光 老師<br>南山中學老師 AI 共學</div>
+
+</div>
+
+<script>
+// ⚠️ 現役端點與報名、回饋表共用；no-cors 看不到成敗，改端點後必須用 curl 確認回「南山問卷已收到」
+const FORM_ACTION = 'https://script.google.com/macros/s/AKfycbxK5PN3J-nyFFF1hMz8uzP6ZhYCZlBu4jSEctwD9tJzrgLvC3g48St5FlfAxfXxa5sK/exec';
+
+const form = document.getElementById('surveyForm');
+const submitBtn = document.getElementById('submitBtn');
+const formMsg = document.getElementById('formMsg');
+const doneScreen = document.getElementById('doneScreen');
+
+// required 擋不住只打空白，補一個檢查
+form.querySelectorAll('textarea').forEach(t => {
+  t.addEventListener('input', () => {
+    t.setCustomValidity(t.value && !t.value.trim() ? '請用幾句話回答這一題' : '');
+  });
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = '送出中...';
+  formMsg.className = 'form-msg';
+  formMsg.textContent = '';
+
+  const payload = Object.fromEntries(new FormData(form));
+
+  try {
+    await fetch(FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+    });
+    form.style.display = 'none';
+    doneScreen.classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    formMsg.className = 'form-msg error';
+    formMsg.textContent = '送出失敗，您寫的內容還在這一頁。請確認網路連線後再按一次送出。';
+    submitBtn.disabled = false;
+    submitBtn.textContent = '送出問卷';
+  }
+});
+</script>
+</body>
+</html>

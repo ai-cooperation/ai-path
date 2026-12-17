@@ -258,6 +258,10 @@ form.addEventListener('submit', async (e) => {
   formMsg.textContent = '';
 
   const payload = Object.fromEntries(new FormData(form));
+  // 選項文字只給通知信顯示用，試算表存字母
+  form.querySelectorAll('input[type=radio]:checked').forEach(r => {
+    payload[r.name + '_text'] = r.closest('label').querySelector('span').textContent;
+  });
 
   try {
     await fetch(FORM_ACTION, {
